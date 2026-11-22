@@ -501,7 +501,7 @@
           <div class="stat-label">Pays d'études — Sénégal, Slovaquie, France</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-count="7">0</div>
+          <div class="stat-num" data-count="9">0</div>
           <div class="stat-label">Projets menés de bout en bout — académiques &amp; recherche</div>
         </div>
         <div class="stat-card">
@@ -560,8 +560,11 @@
         <div class="tag-list">
           <span class="tag">TCP/IP</span>
           <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">Administration Linux</span>
           <span class="tag">OSPF</span>
           <span class="tag">ACL &amp; NAT</span>
+          <span class="tag">TLS &amp; PKI</span>
+          <span class="tag">Wireshark</span>
           <span class="tag">Cybersécurité</span>
           <span class="tag">Cryptographie</span>
           <span class="tag">Docker</span>
@@ -629,7 +632,7 @@
   <div class="wrap">
     <div class="section-tag reveal">Projets</div>
     <h2 class="section-title reveal">Projets académiques &amp; de recherche</h2>
-    <p class="section-intro reveal">Sept projets, sept problèmes concrets : de mes premiers pas en domotique et développement web durant la prépa, jusqu'au portail d'apprentissage fédéré développé au LAMIH.</p>
+    <p class="section-intro reveal">Neuf projets, neuf problèmes concrets : de mes premiers pas en domotique et développement web durant la prépa, jusqu'au portail d'apprentissage fédéré développé au LAMIH et à mes laboratoires personnels de cybersécurité (durcissement Linux, MQTT/TLS).</p>
 
     <div class="projects-grid">
 
@@ -641,9 +644,9 @@
         <p><strong>Ma contribution :</strong> contribution à la conception d'un portail web d'apprentissage fédéré : chaque "hub" physique (Raspberry Pi, cartes NVIDIA Jetson, caméra) entraîne localement un modèle de détection d'anomalie sur ses propres données ; seul le savoir appris (les poids du modèle) est ensuite mis en commun — les données brutes ne quittent jamais l'appareil. Le portail permet à un chercheur d'importer ses données, choisir un modèle, sélectionner les hubs participants et obtenir des résultats lisibles, sans configurer lui-même l'infrastructure technique sous-jacente.</p>
         <p><strong>Résultat :</strong> 4 hubs connectés en production (Jetson03, Jetson02, raspberry05, camera) et plus de 20 datasets disponibles sur le portail. La préparation des données, le lancement des entraînements et la visualisation des résultats sont automatisés — un vrai gain de temps pour les chercheurs, qui peuvent comparer modèles et configurations de hubs sans développer eux-mêmes une application d'apprentissage fédéré.</p>
         <div class="mini-stats">
-          <div class="mini-stat"><span>4</span>hubs connectés</div>
-          <div class="mini-stat"><span>20+</span>datasets</div>
-          <div class="mini-stat"><span>0</span>donnée brute partagée</div>
+          <div class="mini-stat"><span>4</span> hubs connectés</div>
+          <div class="mini-stat"><span>20+</span> datasets</div>
+          <div class="mini-stat"><span>0</span> donnée brute partagée</div>
         </div>
         <div class="tag-list">
           <span class="tag">Apprentissage fédéré</span><span class="tag">Détection d'anomalies</span><span class="tag">Edge AI</span><span class="tag">NVIDIA Jetson</span><span class="tag">Raspberry Pi</span><span class="tag">Privacy by design</span>
@@ -715,6 +718,40 @@
         <p><strong>Résultat :</strong> une première expérience complète de développement web, posant les bases des compétences que j'utilise aujourd'hui en HTML/CSS, JavaScript et PHP.</p>
         <div class="tag-list">
           <span class="tag">Développement Web</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-num">08 — Administration Linux &amp; cybersécurité</span>
+        <h3>Durcissement d'un serveur Linux pour un scénario de supervision IoT</h3>
+        <span class="tl-org">Projet personnel de formation (laboratoire autonome, hors cadre professionnel) · 30 oct. — 3 nov. 2026</span>
+        <p><strong>Problème :</strong> dans un scénario simulant une mission chez un client industriel, préparer un serveur Linux vierge destiné à héberger la supervision de capteurs — administrable à distance de façon sécurisée, à jour, et invisible du reste du réseau.</p>
+        <p><strong>Ma contribution :</strong> déploiement et durcissement d'un serveur Ubuntu Server 26.04.1 LTS sous VirtualBox (réseau NAT + réseau privé hôte isolé) : adressage IP fixe configuré et validé via netplan, accès administrateur exclusivement par clé SSH ED25519 (mot de passe et connexion root désactivés, durcissement vérifié avec <code>sshd -T</code>), gestion des comptes selon le principe du moindre privilège, mises à jour système analysées avant application, puis déploiement de deux services systemd durcis (comptes dédiés, <code>NoNewPrivileges</code>, <code>ProtectSystem=strict</code>) pour la collecte de mesures de deux capteurs simulés distincts, avec relance automatique testée.</p>
+        <p><strong>Résultat :</strong> chaque réalisation vérifiée par un test, jamais par simple affirmation — 5 incidents réels diagnostiqués et documentés en cours de route (réseau, VM figée, mise à jour), un constat de sécurité rédigé (absence de journalisation des tentatives <code>sudo</code> refusées, avec recommandation d'ajout d'auditd), et le défi final (second service de collecte) réalisé sans aucun indice. Validation finale sur 8 questions techniques, sans notes.</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><span>10</span> étapes vérifiées par test</div>
+          <div class="mini-stat"><span>5</span> incidents réels diagnostiqués</div>
+          <div class="mini-stat"><span>8</span> questions de validation finale, sans notes</div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Linux (Ubuntu Server)</span><span class="tag">SSH &amp; durcissement</span><span class="tag">systemd</span><span class="tag">Moindre privilège</span><span class="tag">Diagnostic d'incidents</span><span class="tag">Services de collecte (IoT simulé)</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-num">09 — Cybersécurité &amp; IoT</span>
+        <h3>Sécurisation d'un broker MQTT en TLS 1.3, preuve par analyse Wireshark</h3>
+        <span class="tl-org">Projet personnel de formation (laboratoire autonome, hors cadre professionnel) · 8 — 22 nov. 2026</span>
+        <p><strong>Problème :</strong> dans la continuité du laboratoire précédent, sécuriser les communications d'un broker MQTT utilisé pour la remontée de données de capteurs — par défaut, identifiants et messages publiés circulent en clair et sont lisibles par quiconque intercepte le trafic.</p>
+        <p><strong>Ma contribution :</strong> déploiement d'un broker Mosquitto 2.0.22 avec authentification obligatoire (anonymes refusés, compte dédié <code>capteur1</code>) et chiffrement TLS 1.3 reposant sur ma propre autorité de certification créée avec OpenSSL (CA RSA 4096, certificat serveur RSA 2048 avec SAN sur l'IP du broker) ; fermeture du port en clair (1883) une fois le listener TLS (8883) validé, et preuve du résultat par capture et analyse Wireshark du trafic avant puis après chiffrement.</p>
+        <p><strong>Résultat :</strong> avant TLS, Wireshark permettait de lire en clair le mot de passe du compte capteur1 et la valeur publiée (<code>salle1/temperature = 21.5</code>) ; après activation du TLS 1.3 (TLS_AES_256_GCM_SHA384, échange x25519), 0 paquet MQTT lisible sur 77 capturés — tout en identifiant les limites réelles du chiffrement (les métadonnées réseau : IP, ports, horaires et volumes restent visibles). Un défi de diagnostic (certificat émis pour une mauvaise adresse IP) a été résolu en prouvant la cause par une commande OpenSSL avant de réémettre le certificat. Validation finale sur 6 questions techniques, toutes validées (une après relance).</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><span>0/77</span> paquet MQTT lisible après TLS</div>
+          <div class="mini-stat"><span>3</span> incidents diagnostiqués</div>
+          <div class="mini-stat"><span>6/6</span> questions validées (1 avec relance)</div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Mosquitto (MQTT)</span><span class="tag">TLS 1.3</span><span class="tag">PKI &amp; OpenSSL</span><span class="tag">Wireshark</span><span class="tag">Cybersécurité IoT</span><span class="tag">Diagnostic d'incidents</span>
         </div>
       </div>
 
